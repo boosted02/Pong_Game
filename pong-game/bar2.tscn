@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ik2d31gtjbjk"]
+
+[ext_resource type="PackedScene" uid="uid://b38ly8t3dpykm" path="res://bar.tscn" id="1_xtgmr"]
+
+[node name="Bar" instance=ExtResource("1_xtgmr")]
+
+[node name="CharacterBody2D" parent="." index="0"]
+Player_id = 2

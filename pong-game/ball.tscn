@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://w3um12w0v6qa"]
+
+[ext_resource type="Script" uid="uid://k3rno5ok83o3" path="res://ball.gd" id="1_41u45"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8fbi"]
+size = Vector2(16, 16)
+
+[node name="Ball" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("1_41u45")
+
+[node name="Polygon2D" type="Polygon2D" parent="CharacterBody2D"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_x8fbi")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CharacterBody2D"]
+rect = Rect2(-8, -8, 16, 16)
+
+[connection signal="screen_exited" from="CharacterBody2D/VisibleOnScreenNotifier2D" to="CharacterBody2D" method="_on_visible_on_screen_notifier_2d_screen_exited"]
