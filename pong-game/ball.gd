@@ -5,17 +5,20 @@ func _ready() -> void:
 	ballmovement()
 
 func _physics_process(_delta: float) -> void:
-	move_and_slide()
+	var collision=move_and_collide(velocity*_delta)
+	if collision:
+		velocity=velocity.bounce(collision.get_normal())
+		$AudioStreamPlayer2D.play()
 
 func ballmovement():
 	var extra_offset = 0.0 if randf() < 0.5 else PI
 	var angle = extra_offset+randf_range(-PI/3.0, PI/3.0)
 	velocity=Vector2(cos(angle),sin(angle)).normalized()
-	position=get_viewport_rect().size/2.0
+	velocity = velocity * speed
+	#position = get_viewport_rect().size / 2
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	#update score
-	#reint after 1 sec
 	await get_tree().create_timer(1.0).timeout
-	ballmovement()
+	_ready()
+	print("Ball is gone")
