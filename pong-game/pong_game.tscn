@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dr3rkjhqnab01" path="res://brackeys_platformer_assets/sprites/world_tileset.png" id="1_gb030"]
 [ext_resource type="AudioStream" uid="uid://0c0m6ogpugya" path="res://brackeys_platformer_assets/music/time_for_adventure.mp3" id="1_gh3eh"]
 [ext_resource type="PackedScene" uid="uid://b38ly8t3dpykm" path="res://bar.tscn" id="2_ajsfb"]
-[ext_resource type="Script" uid="uid://k3rno5ok83o3" path="res://ball.gd" id="3_j154r"]
 [ext_resource type="PackedScene" uid="uid://ik2d31gtjbjk" path="res://bar2.tscn" id="3_kkmoc"]
 [ext_resource type="Texture2D" uid="uid://c3i1gj7jwij4b" path="res://icon.svg" id="4_2g1u2"]
+[ext_resource type="Script" uid="uid://b4h7wcidor15o" path="res://new_Ball.gd" id="5_gh3eh"]
 [ext_resource type="AudioStream" uid="uid://bmmj82oe0wn6l" path="res://brackeys_platformer_assets/sounds/hurt.wav" id="6_feui1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_feui1"]
@@ -171,7 +171,7 @@ position = Vector2(420, -1)
 
 [node name="Ball" type="CharacterBody2D" parent="."]
 position = Vector2(1, 0)
-script = ExtResource("3_j154r")
+script = ExtResource("5_gh3eh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ball"]
 position = Vector2(-1.1473894e-06, -3.5762753e-07)
@@ -188,5 +188,19 @@ rect = Rect2(-8.95, -8.095, 17.93, 16.5)
 stream = ExtResource("6_feui1")
 volume_db = -15.0
 pitch_scale = 2.0
+
+[node name="Player_1 Score" type="Label" parent="."]
+offset_left = -279.0
+offset_top = -178.0
+offset_right = -166.0
+offset_bottom = -155.0
+text = "Player 1 Score:"
+
+[node name="Player_2 Score" type="Label" parent="."]
+offset_left = 158.0
+offset_top = -178.0
+offset_right = 271.0
+offset_bottom = -155.0
+text = "Player 2 Score:"
 
 [connection signal="screen_exited" from="Ball/VisibleOnScreenNotifier2D" to="Ball" method="_on_visible_on_screen_notifier_2d_screen_exited"]

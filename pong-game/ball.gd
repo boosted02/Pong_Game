@@ -1,7 +1,11 @@
 extends CharacterBody2D
+@onready var ball: CharacterBody2D = $CharacterBody2D
+@onready var viewport_size: Vector2 = get_viewport_rect().size
 
 @export var speed: float = 300
+var start_position: Vector2
 func _ready() -> void:
+	
 	ballmovement()
 
 func _physics_process(_delta: float) -> void:
@@ -20,5 +24,5 @@ func ballmovement():
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	await get_tree().create_timer(1.0).timeout
+	
 	_ready()
-	print("Ball is gone")

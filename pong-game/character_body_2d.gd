@@ -1,10 +1,8 @@
 extends CharacterBody2D
 
 var Speed: float = 200.0
-var score: int=0
 
 @export var Player_id: int
-@export var score_UI: Label
 
 
 func _input(event: InputEvent) -> void:
